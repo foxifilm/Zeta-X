@@ -475,11 +475,15 @@ h2 {
     width: 100%;
   }
 }
-/* Sternenhimmel als fester App-Hintergrund */
-body {
-  background: linear-gradient(rgba(7, 13, 25, 0.72), rgba(7, 13, 25, 0.85)),
-              url("Sternenhimmel.png") center center / cover no-repeat fixed !important;
-  min-height: 100vh;
+/* Sternenhimmel klar sichtbar machen (nur ganz zarte Abdunklung) */
+html, body {
+  background-color: #070d19 !important;
+  background-image: linear-gradient(rgba(7, 13, 25, 0.15), rgba(7, 13, 25, 0.25)),
+                    url("Sternenhimmel.png") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
 }
 
 .hero-header {
