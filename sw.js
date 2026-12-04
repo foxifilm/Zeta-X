@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zetax-v6';
+const CACHE_NAME = 'zetax-v7';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
