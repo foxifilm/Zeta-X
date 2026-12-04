@@ -48,20 +48,21 @@ body {
 }
 
 .hero-subtitle {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #38bdf8;
-  margin-top: 6px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #f97316;
+  text-shadow: 0 0 22px rgba(249, 115, 22, 0.65);
+  margin-top: 8px;
   letter-spacing: 0.5px;
 }
 
 .hero-welcome {
-  color: #e2e8f0;
-  margin-top: 8px;
+  color: #ffffff;
+  font-weight: 600;
+  margin-top: 10px;
   margin-bottom: 24px;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
 }
-
 
 .hero-sub {
   color: #94a3b8;
