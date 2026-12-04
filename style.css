@@ -590,4 +590,25 @@ html, body {
     right: 10px !important;
   }
 }
+/* Das X in Zeta X wieder kräftig orange färben */
+.hero-header h1 span,
+.orange-x {
+  color: #ff6a00 !important;
+  text-shadow: 0 0 20px rgba(255, 106, 0, 0.65) !important;
+}
+
+/* "Self made Content" größer darstellen */
+.subtitle {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  margin-top: 6px !important;
+  letter-spacing: 0.5px !important;
+}
+
+@media (max-width: 600px) {
+  .subtitle {
+    font-size: 1.25rem !important;
+  }
+}
 
