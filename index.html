@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZETA X – Offizielle Kanal-App</title>
+  <title>ZETA X – Self-Made Content</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#070d19">
   <link rel="icon" type="image/png" href="icon.png">
@@ -11,29 +11,50 @@
 </head>
 <body>
 
-  <!-- Festes Logo oben rechts -->
   <img src="icon.png" alt="ZETA X Logo" class="floating-logo">
 
-  <!-- Kopfbereich -->
   <header class="hero-header">
-    <div class="hero-badge">OFFIZIELLER KANAL-HUB</div>
-    <h1>ZETA <span class="accent-orange">X</span></h1>
-    <p class="hero-sub">Alle Videos, Hintergründe &amp; Kanal-Neuigkeiten auf einen Blick</p>
+    <div class="hero-badge">ZETA X • OFFIZIELLER KANAL-HUB</div>
+    <h1>Self-Made <span class="accent-orange">Content</span></h1>
+    <p class="hero-sub">Herzlich willkommen bei <strong>ZETA X</strong> – deinem unabhängigen Kanal für eigenproduzierte Storys, Formate, Reportagen und exklusive Einblicke.</p>
   </header>
 
   <main class="container">
-    <!-- Bereich 1: Neuerungen & Ankündigungen -->
+    <nav class="filter-bar">
+      <div class="tab-buttons">
+        <button class="tab-btn active" onclick="setFilter('alle', this)">🎬 Alle Videos</button>
+        <button class="tab-btn" onclick="setFilter('neu', this)">🔴 Neu hinzugefügt</button>
+        <button class="tab-btn" onclick="setFilter('specials', this)">⭐ Specials &amp; Exclusiv</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="🔍 Videos &amp; Themen durchsuchen..." oninput="renderVideos()">
+      </div>
+    </nav>
+
     <section class="news-section">
       <h2>🔥 Aktuelle Neuerungen</h2>
       <div id="news-list" class="news-grid"></div>
     </section>
 
-    <!-- Bereich 2: Videos & Beschreibungen -->
     <section class="videos-section">
-      <h2>🎬 Videos &amp; Storys</h2>
+      <h2 id="section-title">🎬 Alle Videos</h2>
       <div id="video-list" class="video-grid"></div>
     </section>
   </main>
+
+  <div id="detail-modal" class="detail-overlay hidden">
+    <div class="detail-card">
+      <img id="detail-img" src="" alt="Vorschaubild">
+      <div class="detail-body">
+        <h2 id="detail-title"></h2>
+        <p id="detail-desc"></p>
+        <div class="detail-actions">
+          <a id="detail-play" href="#" target="_blank" rel="noopener" class="btn-play">▶ Abspielen</a>
+          <button onclick="schliesseDetails()" class="btn-back">← Zurück</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="videos.js"></script>
   <script>
