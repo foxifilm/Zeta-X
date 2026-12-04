@@ -3,64 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zeta X – Self made Content</title>
-  <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#070d19">
-  <link rel="icon" type="image/png" href="icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Zeta X – Self made Content</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <img src="icon.png" alt="Zeta X Logo" class="floating-logo">
-
-    <header class="hero-header">
-    <h1>Zeta <span class="accent-orange">X</span></h1>
-    <div class="hero-subtitle">Self made Content</div>
-    <p class="hero-welcome">Willkommen bei Zeta X</p>
-
-    <nav class="filter-bar">
-      <div class="tab-buttons">
-        <button class="tab-btn active" onclick="setFilter('alle', this)">🎬 Alle Videos</button>
-        <button class="tab-btn" onclick="setFilter('neu', this)">🔴 Neu hinzugefügt</button>
-        <button class="tab-btn" onclick="setFilter('specials', this)">⭐ Specials &amp; Exclusiv</button>
-      </div>
-      <div class="search-box">
-        <input type="text" id="search-input" placeholder="🔍 Videos &amp; Themen durchsuchen..." oninput="renderVideos()">
-      </div>
-    </nav>
+  <header class="hero-header">
+    <div class="logo-corner">
+      <img src="logo.png" alt="Zeta X Logo" onerror="this.style.display='none'">
+    </div>
+    <div class="hero-content">
+      <h1>Zeta <span>X</span></h1>
+      <p class="welcome-line">Willkommen bei Zeta X</p>
+      <p class="subtitle">Self made Content</p>
+    </div>
   </header>
 
   <main class="container">
+    <!-- Suchleiste -->
+    <div class="search-bar-wrap">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="🔍 Videos & Themen durchsuchen..." oninput="renderVideos()">
+      </div>
+    </div>
+
+    <!-- Aktuelle Neuerungen -->
     <section class="news-section">
-      <h2>🔥 Aktuelle Neuerungen</h2>
-      <div id="news-list" class="news-grid"></div>
+      <h2>🟠 Aktuelle Neuerungen</h2>
+      <div id="news-list" class="news-list"></div>
     </section>
 
-    <section class="videos-section">
-      <h2 id="section-title">🎬 Alle Videos</h2>
-      <div id="video-list" class="video-grid"></div>
-    </section>
+    <!-- Die 3 Rubriken: Handy = untereinander & horizontal scrollen / PC = 3 Spalten nebeneinander & senkrecht -->
+    <div class="rubriken-wrapper">
+      
+      <!-- Rubrik 1: Neu hinzugefügt -->
+      <section class="rubrik-col">
+        <h2>🔴 Neu hinzugefügt</h2>
+        <div id="list-neu" class="video-track"></div>
+      </section>
+
+      <!-- Rubrik 2: Specials & Exclusiv -->
+      <section class="rubrik-col">
+        <h2>⭐ Specials &amp; Exclusiv</h2>
+        <div id="list-specials" class="video-track"></div>
+      </section>
+
+      <!-- Rubrik 3: Alle Videos -->
+      <section class="rubrik-col">
+        <h2>🎬 Alle Videos</h2>
+        <div id="list-alle" class="video-track"></div>
+      </section>
+
+    </div>
   </main>
 
-  <div id="detail-modal" class="detail-overlay hidden">
+  <!-- Filmdetail-Modal -->
+  <div id="detail-modal" class="detail-overlay hidden" onclick="if(event.target===this) schliesseDetails()">
     <div class="detail-card">
       <img id="detail-img" src="" alt="Vorschaubild">
       <div class="detail-body">
         <h2 id="detail-title"></h2>
         <p id="detail-desc"></p>
         <div class="detail-actions">
-          <a id="detail-play" href="#" target="_blank" rel="noopener" class="btn-play">▶ Abspielen</a>
-          <button onclick="schliesseDetails()" class="btn-back">← Zurück</button>
+          <a id="detail-play" href="#" target="_blank" rel="noopener" class="btn-play">▶ Auf YouTube ansehen</a>
+          <button type="button" class="btn-back" onclick="schliesseDetails()">Zurück</button>
         </div>
       </div>
     </div>
   </div>
 
   <script src="videos.js"></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js');
-    }
-  </script>
 </body>
 </html>
