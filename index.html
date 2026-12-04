@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZETA X – Self-Made Content</title>
+  <title>Zeta X – Self made Content</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#070d19">
   <link rel="icon" type="image/png" href="icon.png">
@@ -11,15 +11,13 @@
 </head>
 <body>
 
-  <img src="icon.png" alt="ZETA X Logo" class="floating-logo">
+  <img src="icon.png" alt="Zeta X Logo" class="floating-logo">
 
   <header class="hero-header">
-    <div class="hero-badge">ZETA X • OFFIZIELLER KANAL-HUB</div>
-    <h1>Self-Made <span class="accent-orange">Content</span></h1>
-    <p class="hero-sub">Herzlich willkommen bei <strong>ZETA X</strong> – deinem unabhängigen Kanal für eigenproduzierte Storys, Formate, Reportagen und exklusive Einblicke.</p>
-  </header>
+    <h1>Zeta <span class="accent-orange">X</span></h1>
+    <div class="hero-subtitle">Self made Content</div>
+    <p class="hero-welcome">Willkommen bei Zeta X</p>
 
-  <main class="container">
     <nav class="filter-bar">
       <div class="tab-buttons">
         <button class="tab-btn active" onclick="setFilter('alle', this)">🎬 Alle Videos</button>
@@ -30,7 +28,9 @@
         <input type="text" id="search-input" placeholder="🔍 Videos &amp; Themen durchsuchen..." oninput="renderVideos()">
       </div>
     </nav>
+  </header>
 
+  <main class="container">
     <section class="news-section">
       <h2>🔥 Aktuelle Neuerungen</h2>
       <div id="news-list" class="news-grid"></div>
