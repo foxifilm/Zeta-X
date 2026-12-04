@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZETA X – Offizielle Kanal-App</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070d19">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Festes Logo oben rechts -->
+  <img src="icon.png" alt="ZETA X Logo" class="floating-logo">
+
+  <!-- Kopfbereich -->
+  <header class="hero-header">
+    <div class="hero-badge">OFFIZIELLER KANAL-HUB</div>
+    <h1>ZETA <span class="accent-orange">X</span></h1>
+    <p class="hero-sub">Alle Videos, Hintergründe &amp; Kanal-Neuigkeiten auf einen Blick</p>
+  </header>
+
+  <main class="container">
+    <!-- Bereich 1: Neuerungen & Ankündigungen -->
+    <section class="news-section">
+      <h2>🔥 Aktuelle Neuerungen</h2>
+      <div id="news-list" class="news-grid"></div>
+    </section>
+
+    <!-- Bereich 2: Videos & Beschreibungen -->
+    <section class="videos-section">
+      <h2>🎬 Videos &amp; Storys</h2>
+      <div id="video-list" class="video-grid"></div>
+    </section>
+  </main>
+
+  <script src="videos.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>
