@@ -509,7 +509,7 @@ html, body {
   background: #070d19 !important;
   box-shadow: 0 0 14px rgba(56, 189, 248, 0.45) !important;
 }
-/* Startbildschirm: Zentriertes Logo + Schriftzug, bleibt 6 Sekunden stehen und blendet weich aus */
+/* Startbildschirm: Zentriertes Logo + Schriftzug, bleibt 5 Sekunden stehen und blendet weich aus */
 .splash-screen {
   position: fixed !important;
   inset: 0 !important;
@@ -521,7 +521,7 @@ html, body {
   justify-content: center !important;
   text-align: center !important;
   padding: 20px !important;
-  animation: splashFadeOut 1s ease-in-out 3s forwards !important;
+  animation: splashFadeOut 1s ease-in-out 5s forwards !important;
   pointer-events: none !important;
 }
 
