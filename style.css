@@ -316,3 +316,162 @@ h2 {
     font-size: 1.3rem;
   }
 }
+/* Header Anpassung: Willkommen bei Zeta X größer direkt unter ZETA X */
+.hero-content h1 {
+  margin-bottom: 6px;
+}
+
+.welcome-line {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #38bdf8;
+  margin: 0 0 6px 0;
+  letter-spacing: 0.4px;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+/* Suchleiste oben */
+.search-bar-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 26px;
+}
+
+.search-bar-wrap .search-box {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* RUBRIKEN-LAYOUT: HANDY (Standard: untereinander, Leisten horizontal scrollbar) */
+.rubriken-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.rubrik-col {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 16px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.rubrik-col h2 {
+  font-size: 1.2rem;
+  color: #ffffff;
+  border-left: 4px solid #f97316;
+  padding-left: 10px;
+  margin: 0 0 14px 0;
+}
+
+/* Horizontale Scroll-Leiste auf dem Handy */
+.video-track {
+  display: flex;
+  flex-direction: row;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Dezente Scrollbar im Cyan/Orange-Look */
+.video-track::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.video-track::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: 6px;
+}
+.video-track::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #0284c7, #f97316);
+  border-radius: 6px;
+}
+
+/* Videokarte in der Handy-Leiste */
+.video-track .video-card {
+  flex: 0 0 265px;
+  scroll-snap-align: start;
+  background: #0f172a;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #070d19;
+}
+
+.thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.play-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(249, 115, 22, 0.92);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+.video-info {
+  padding: 12px;
+}
+
+.video-info h3 {
+  font-size: 1rem;
+  color: #38bdf8;
+  margin: 0 0 6px 0;
+}
+
+.video-info p {
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* PC-ANSICHT (ab 960px Breite): 3 Spalten nebeneinander & senkrecht nach unten scrollen */
+@media (min-width: 960px) {
+  .rubriken-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .video-track {
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: 72vh;
+    padding-right: 6px;
+    padding-bottom: 0;
+  }
+
+  .video-track .video-card {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}
