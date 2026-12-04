@@ -478,7 +478,7 @@ h2 {
 /* Sternenhimmel als fester App-Hintergrund */
 body {
   background: linear-gradient(rgba(7, 13, 25, 0.72), rgba(7, 13, 25, 0.85)),
-              url("sternenhimmel.png") center center / cover no-repeat fixed !important;
+              url("Sternenhimmel.png") center center / cover no-repeat fixed !important;
   min-height: 100vh;
 }
 
