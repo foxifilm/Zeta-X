@@ -1,14 +1,21 @@
-// 1. HIER DEINE AKTUELLE NEUERUNG ALS BUTTON EINTRAGEN
+// 1. HIER DEINE NEUERUNGEN EINTRAGEN
 const KANAL_NEWS = [
   {
-    titel: "📢 Neues Video online – Jetzt ansehen",
-    youtubeId: "9bZkp7q19f0"
+    datum: "Aktuell",
+    titel: "Neues Video online – Jetzt ansehen",
+    text: "Entdecke hier alle eigenproduzierten Videos, Reportagen, Sport-Formate und exklusive Einblicke."
   }
 ];
 
-// 2. HIER DEINE ECHTEN YOUTUBE-VIDEOS EINTRAGEN
+// 2. HIER DEINE YOUTUBE-VIDEOS EINTRAGEN
 // sparte: "standard" (normale Videos) oder "specials" (für Specials & Exclusiv)
 const KANAL_VIDEOS = [
+  {
+    youtubeId: "dQw4w9WgXcQ",
+    sparte: "standard",
+    titel: "ZETA X – Kanal-Trailer & Highlights",
+    beschreibung: "Ein erster Einblick in unsere eigenproduzierten Formate und kommenden Projekte."
+  },
   {
     youtubeId: "9bZkp7q19f0",
     sparte: "specials",
@@ -18,56 +25,65 @@ const KANAL_VIDEOS = [
 ];
 
 // --- AB HIER NICHTS ÄNDERN ---
-let aktuellerFilter = "alle";
+function renderNews() {
+  const newsContainer = document.getElementById("news-list");
+  if (!newsContainer) return;
 
-function setFilter(filter, btn) {
-  aktuellerFilter = filter;
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  if (btn) btn.classList.add("active");
+  newsContainer.innerHTML = KANAL_NEWS.map(n => `
+    <div class="news-item">
+      <span class="news-date">${n.datum}</span>
+      <h3>${n.titel}</h3>
+      <p>${n.text}</p>
+    </div>
+  `).join("");
+}
 
-  const titelMap = {
-    alle: "🎬 Alle Videos",
-    neu: "🔴 Neu hinzugefügt",
-    specials: "⭐ Specials & Exclusiv"
-  };
-  document.getElementById("section-title").innerText = titelMap[filter] || "🎬 Videos";
-  renderVideos();
+function erstelleVideoKarte(v, istNeu) {
+  return `
+    <div class="video-card" style="cursor:pointer;" onclick="oeffneDetails('${v.youtubeId}')">
+      <div class="thumb-wrap">
+        ${istNeu ? '<span class="new-dot" title="Neues Video"></span>' : ''}
+        <img src="https://ytimg.com{v.youtubeId}/hqdefault.jpg" alt="${v.titel}" loading="lazy">
+        <span class="play-badge">ℹ️ Details &amp; Start</span>
+      </div>
+      <div class="video-info">
+        <h3>${v.titel}</h3>
+        <p>${v.beschreibung}</p>
+      </div>
+    </div>`;
 }
 
 function renderVideos() {
   const gesehen = JSON.parse(localStorage.getItem("zetax_gesehen") || "[]");
   const suche = (document.getElementById("search-input")?.value || "").toLowerCase().trim();
-  const videoContainer = document.getElementById("video-list");
-  if (!videoContainer) return;
 
-  const gefiltert = KANAL_VIDEOS.filter(v => {
-    const istNeu = !gesehen.includes(v.youtubeId);
-    if (aktuellerFilter === "neu" && !istNeu) return false;
-    if (aktuellerFilter === "specials" && v.sparte !== "specials") return false;
-    if (suche && !v.titel.toLowerCase().includes(suche) && !v.beschreibung.toLowerCase().includes(suche)) return false;
-    return true;
-  });
+  const elNeu = document.getElementById("list-neu");
+  const elSpecials = document.getElementById("list-specials");
+  const elAlle = document.getElementById("list-alle");
+  if (!elNeu || !elSpecials || !elAlle) return;
 
-  if (gefiltert.length === 0) {
-    videoContainer.innerHTML = `<p style="color:#94a3b8; grid-column:1/-1;">Keine passenden Videos in dieser Ansicht gefunden.</p>`;
-    return;
-  }
+  const passendZurSuche = KANAL_VIDEOS.filter(v =>
+    !suche ||
+    v.titel.toLowerCase().includes(suche) ||
+    v.beschreibung.toLowerCase().includes(suche)
+  );
 
-  videoContainer.innerHTML = gefiltert.map(v => {
-    const istNeu = !gesehen.includes(v.youtubeId);
-    return `
-      <div class="video-card" style="cursor:pointer;" onclick="oeffneDetails('${v.youtubeId}')">
-        <div class="thumb-wrap">
-          ${istNeu ? '<span class="new-dot" title="Neues Video"></span>' : ''}
-          <img src="https://youtube.com{v.youtubeId}/hqdefault.jpg" alt="${v.titel}">
-          <span class="play-badge">ℹ️ Details &amp; Start</span>
-        </div>
-        <div class="video-info">
-          <h3>${v.titel}</h3>
-          <p>${v.beschreibung}</p>
-        </div>
-      </div>`;
-  }).join("");
+  // 1. Rubrik: Neu hinzugefügt (alle noch nicht angeklickten Videos)
+  const listeNeu = passendZurSuche.filter(v => !gesehen.includes(v.youtubeId));
+  elNeu.innerHTML = listeNeu.length
+    ? listeNeu.map(v => erstelleVideoKarte(v, true)).join("")
+    : `<p style="color:#94a3b8; font-size:0.9rem;">Alle aktuellen Videos wurden bereits angesehen.</p>`;
+
+  // 2. Rubrik: Specials & Exclusiv
+  const listeSpecials = passendZurSuche.filter(v => v.sparte === "specials");
+  elSpecials.innerHTML = listeSpecials.length
+    ? listeSpecials.map(v => erstelleVideoKarte(v, !gesehen.includes(v.youtubeId))).join("")
+    : `<p style="color:#94a3b8; font-size:0.9rem;">Aktuell keine Specials vorhanden.</p>`;
+
+  // 3. Rubrik: Alle Videos
+  elAlle.innerHTML = passendZurSuche.length
+    ? passendZurSuche.map(v => erstelleVideoKarte(v, !gesehen.includes(v.youtubeId))).join("")
+    : `<p style="color:#94a3b8; font-size:0.9rem;">Keine passenden Videos gefunden.</p>`;
 }
 
 function oeffneDetails(id) {
@@ -81,10 +97,10 @@ function oeffneDetails(id) {
     renderVideos();
   }
 
-  document.getElementById("detail-img").src = `https://youtube.com{video.youtubeId}/hqdefault.jpg`;
+  document.getElementById("detail-img").src = `https://ytimg.com{video.youtubeId}/hqdefault.jpg`;
   document.getElementById("detail-title").innerText = video.titel;
   document.getElementById("detail-desc").innerText = video.beschreibung;
-  document.getElementById("detail-play").href = `https://youtube.com{video.youtubeId}&autoplay=1`;
+  document.getElementById("detail-play").href = `https://youtube.com{video.youtubeId}`;
   document.getElementById("detail-modal").classList.remove("hidden");
 }
 
@@ -93,11 +109,6 @@ function schliesseDetails() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const newsContainer = document.getElementById("news-list");
-  if (newsContainer) {
-    newsContainer.innerHTML = KANAL_NEWS.map(n => `
-      <button class="tab-btn active" style="width:fit-content;" onclick="oeffneDetails('${n.youtubeId}')">${n.titel}</button>
-    `).join("");
-  }
+  renderNews();
   renderVideos();
 });
