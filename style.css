@@ -552,3 +552,16 @@ html, body {
     font-size: 1.2rem !important;
   }
 }
+.splash-caption {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-top: 6px;
+  letter-spacing: 0.4px;
+}
+
+@media (max-width: 600px) {
+  .splash-caption {
+    font-size: 1.2rem;
+  }
+}
