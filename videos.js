@@ -24,6 +24,9 @@ const KANAL_VIDEOS = [
 ];
 
 // --- AB HIER NICHTS ÄNDERN ---
+const YT_IMG_BASE = "https://" + "i.ytimg.com" + "/vi/";
+const YT_WATCH_BASE = "https://" + "www.youtube.com" + "/watch?v=";
+
 function renderNews() {
   const newsContainer = document.getElementById("news-list");
   if (!newsContainer) return;
@@ -38,7 +41,7 @@ function renderNews() {
 }
 
 function erstelleVideoKarte(v, istNeu) {
-  const bildUrl = "https://ytimg.com" + v.youtubeId + "/hqdefault.jpg";
+  const bildUrl = YT_IMG_BASE + v.youtubeId + "/hqdefault.jpg";
   return `
     <div class="video-card" style="cursor:pointer;" onclick="oeffneDetails('${v.youtubeId}')">
       <div class="thumb-wrap">
@@ -94,10 +97,10 @@ function oeffneDetails(id) {
     renderVideos();
   }
 
-  document.getElementById("detail-img").src = "https://ytimg.com" + video.youtubeId + "/hqdefault.jpg";
+  document.getElementById("detail-img").src = YT_IMG_BASE + video.youtubeId + "/hqdefault.jpg";
   document.getElementById("detail-title").innerText = video.titel;
   document.getElementById("detail-desc").innerText = video.beschreibung;
-  document.getElementById("detail-play").href = "https://youtube.com" + video.youtubeId;
+  document.getElementById("detail-play").href = YT_WATCH_BASE + video.youtubeId;
   document.getElementById("detail-modal").classList.remove("hidden");
 }
 
