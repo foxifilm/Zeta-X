@@ -6,7 +6,7 @@
 
 body {
   background: linear-gradient(180deg, rgba(7, 13, 25, 0.55) 0%, rgba(7, 13, 25, 0.85) 100%),
-              url('sternenhimmel.png') center center / cover no-repeat fixed;
+              url('Sternenhimmel.png') center center / cover no-repeat fixed;
   color: #f8fafc;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   min-height: 100vh;
