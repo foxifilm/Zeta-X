@@ -14,7 +14,7 @@ body {
 }
 
 /* Festes Senderlogo oben rechts */
-.floating-logo {
+.floating-logo, .logo-corner {
   position: fixed;
   top: 14px;
   right: 14px;
