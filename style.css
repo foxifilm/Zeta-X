@@ -1,0 +1,194 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at top right, #0f2544 0%, #070d19 55%, #03060c 100%);
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  padding-bottom: 50px;
+}
+
+/* Festes Senderlogo oben rechts */
+.floating-logo {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45), 0 0 8px rgba(249, 115, 22, 0.35);
+  z-index: 1000;
+  object-fit: cover;
+}
+
+.hero-header {
+  text-align: center;
+  padding: 46px 20px 28px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.hero-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 5px 12px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+
+.hero-header h1 {
+  font-size: 2.6rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 0 22px rgba(56, 189, 248, 0.4);
+}
+
+.accent-orange {
+  color: #f97316;
+  text-shadow: 0 0 22px rgba(249, 115, 22, 0.6);
+}
+
+.hero-sub {
+  color: #94a3b8;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin-bottom: 16px;
+  color: #e2e8f0;
+  border-left: 4px solid #f97316;
+  padding-left: 12px;
+}
+
+/* Neuerungen */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.news-card {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.news-date {
+  font-size: 0.8rem;
+  color: #fb923c;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.news-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.news-card p {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+/* Videos */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.video-card {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  border-color: #f97316;
+  box-shadow: 0 8px 28px rgba(249, 115, 22, 0.25);
+}
+
+.thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #020617;
+}
+
+.thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(249, 115, 22, 0.95);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.video-info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.video-info h3 {
+  font-size: 1.15rem;
+  color: #38bdf8;
+}
+
+.video-info p {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+@media screen and (max-width: 600px) {
+  .floating-logo {
+    width: 46px;
+    height: 46px;
+    top: 10px;
+    right: 10px;
+  }
+  .hero-header h1 {
+    font-size: 2rem;
+  }
+}
