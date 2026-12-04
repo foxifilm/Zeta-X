@@ -38,11 +38,12 @@ function renderNews() {
 }
 
 function erstelleVideoKarte(v, istNeu) {
+  const bildUrl = "https://ytimg.com" + v.youtubeId + "/hqdefault.jpg";
   return `
     <div class="video-card" style="cursor:pointer;" onclick="oeffneDetails('${v.youtubeId}')">
       <div class="thumb-wrap">
         ${istNeu ? '<span class="new-dot" title="Neues Video"></span>' : ''}
-        <img src="https://ytimg.com{v.youtubeId}/hqdefault.jpg" alt="${v.titel}" loading="lazy">
+        <img src="${bildUrl}" alt="${v.titel}" loading="lazy">
         <span class="play-badge">ℹ️ Details &amp; Start</span>
       </div>
       <div class="video-info">
@@ -93,10 +94,10 @@ function oeffneDetails(id) {
     renderVideos();
   }
 
-  document.getElementById("detail-img").src = `https://ytimg.com{video.youtubeId}/hqdefault.jpg`;
+  document.getElementById("detail-img").src = "https://ytimg.com" + video.youtubeId + "/hqdefault.jpg";
   document.getElementById("detail-title").innerText = video.titel;
   document.getElementById("detail-desc").innerText = video.beschreibung;
-  document.getElementById("detail-play").href = `https://youtube.com{video.youtubeId}`;
+  document.getElementById("detail-play").href = "https://youtube.com" + video.youtubeId;
   document.getElementById("detail-modal").classList.remove("hidden");
 }
 
