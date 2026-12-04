@@ -1,21 +1,14 @@
-// 1. HIER DEINE NEUERUNGEN EINTRAGEN
+// 1. HIER DEINE AKTUELLE NEUERUNG ALS BUTTON EINTRAGEN
 const KANAL_NEWS = [
   {
-    datum: "Aktuell",
-    titel: "Willkommen auf dem offiziellen ZETA X Hub!",
-    text: "Entdecke hier alle eigenproduzierten Videos, Reportagen, Sport-Formate und exklusive Einblicke."
+    titel: "📢 Neues Video online – Jetzt ansehen",
+    youtubeId: "9bZkp7q19f0"
   }
 ];
 
-// 2. HIER DEINE YOUTUBE-VIDEOS EINTRAGEN
+// 2. HIER DEINE ECHTEN YOUTUBE-VIDEOS EINTRAGEN
 // sparte: "standard" (normale Videos) oder "specials" (für Specials & Exclusiv)
 const KANAL_VIDEOS = [
-  {
-    youtubeId: "dQw4w9WgXcQ",
-    sparte: "standard",
-    titel: "ZETA X – Kanal-Trailer & Highlights",
-    beschreibung: "Ein erster Einblick in unsere eigenproduzierten Formate und kommenden Projekte."
-  },
   {
     youtubeId: "9bZkp7q19f0",
     sparte: "specials",
@@ -103,11 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const newsContainer = document.getElementById("news-list");
   if (newsContainer) {
     newsContainer.innerHTML = KANAL_NEWS.map(n => `
-      <div class="news-card">
-        <div class="news-date">${n.datum}</div>
-        <h3>${n.titel}</h3>
-        <p>${n.text}</p>
-      </div>
+      <button class="tab-btn active" style="width:fit-content;" onclick="oeffneDetails('${n.youtubeId}')">${n.titel}</button>
     `).join("");
   }
   renderVideos();
