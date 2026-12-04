@@ -8,7 +8,6 @@ const KANAL_NEWS = [
 ];
 
 // 2. HIER DEINE YOUTUBE-VIDEOS EINTRAGEN
-// sparte: "standard" (normale Videos) oder "specials" (für Specials & Exclusiv)
 const KANAL_VIDEOS = [
   {
     youtubeId: "dQw4w9WgXcQ",
@@ -68,19 +67,16 @@ function renderVideos() {
     v.beschreibung.toLowerCase().includes(suche)
   );
 
-  // 1. Rubrik: Neu hinzugefügt (alle noch nicht angeklickten Videos)
   const listeNeu = passendZurSuche.filter(v => !gesehen.includes(v.youtubeId));
   elNeu.innerHTML = listeNeu.length
     ? listeNeu.map(v => erstelleVideoKarte(v, true)).join("")
     : `<p style="color:#94a3b8; font-size:0.9rem;">Alle aktuellen Videos wurden bereits angesehen.</p>`;
 
-  // 2. Rubrik: Specials & Exclusiv
   const listeSpecials = passendZurSuche.filter(v => v.sparte === "specials");
   elSpecials.innerHTML = listeSpecials.length
     ? listeSpecials.map(v => erstelleVideoKarte(v, !gesehen.includes(v.youtubeId))).join("")
     : `<p style="color:#94a3b8; font-size:0.9rem;">Aktuell keine Specials vorhanden.</p>`;
 
-  // 3. Rubrik: Alle Videos
   elAlle.innerHTML = passendZurSuche.length
     ? passendZurSuche.map(v => erstelleVideoKarte(v, !gesehen.includes(v.youtubeId))).join("")
     : `<p style="color:#94a3b8; font-size:0.9rem;">Keine passenden Videos gefunden.</p>`;
