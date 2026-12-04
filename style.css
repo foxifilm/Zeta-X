@@ -485,3 +485,44 @@ body {
 .hero-header {
   background: transparent !important;
 }
+/* Senderlogo klein und fest oben rechts fixieren */
+.logo-corner {
+  position: fixed !important;
+  top: 14px !important;
+  right: 16px !important;
+  left: auto !important;
+  transform: none !important;
+  width: 54px !important;
+  height: 54px !important;
+  max-width: 54px !important;
+  max-height: 54px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 1500 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  border: 2px solid #38bdf8 !important;
+  background: #070d19 !important;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.45) !important;
+}
+
+.logo-corner img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* Auf kleinen Handys noch etwas kompakter */
+@media (max-width: 600px) {
+  .logo-corner {
+    width: 44px !important;
+    height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
+    top: 10px !important;
+    right: 10px !important;
+  }
+}
