@@ -9,6 +9,7 @@
   <title>Zeta X – Self made Content</title>
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,44 +25,35 @@
   </header>
 
   <main class="container">
-    <!-- Suchleiste -->
     <div class="search-bar-wrap">
       <div class="search-box">
         <input type="text" id="search-input" placeholder="🔍 Videos & Themen durchsuchen..." oninput="renderVideos()">
       </div>
     </div>
 
-    <!-- Aktuelle Neuerungen -->
     <section class="news-section">
       <h2>🟠 Aktuelle Neuerungen</h2>
       <div id="news-list" class="news-list"></div>
     </section>
 
-    <!-- Die 3 Rubriken: Handy = untereinander & horizontal scrollen / PC = 3 Spalten nebeneinander & senkrecht -->
     <div class="rubriken-wrapper">
-      
-      <!-- Rubrik 1: Neu hinzugefügt -->
       <section class="rubrik-col">
         <h2>🔴 Neu hinzugefügt</h2>
         <div id="list-neu" class="video-track"></div>
       </section>
 
-      <!-- Rubrik 2: Specials & Exclusiv -->
       <section class="rubrik-col">
         <h2>⭐ Specials &amp; Exclusiv</h2>
         <div id="list-specials" class="video-track"></div>
       </section>
 
-      <!-- Rubrik 3: Alle Videos -->
       <section class="rubrik-col">
         <h2>🎬 Alle Videos</h2>
         <div id="list-alle" class="video-track"></div>
       </section>
-
     </div>
   </main>
 
-  <!-- Filmdetail-Modal -->
   <div id="detail-modal" class="detail-overlay hidden" onclick="if(event.target===this) schliesseDetails()">
     <div class="detail-card">
       <img id="detail-img" src="" alt="Vorschaubild">
@@ -77,5 +69,10 @@
   </div>
 
   <script src="videos.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
 </body>
 </html>
